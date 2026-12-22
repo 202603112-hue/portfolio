@@ -195,10 +195,10 @@ html[lang="en"] .hero__label .sep,html[lang="en"] .hero__label .latin{display:no
   html[data-intro] .hero__in,
   html[data-intro] .signature{opacity:0}
   html:not([data-intro]) .nav{animation:drop .7s var(--out) both}
-  html:not([data-intro]) .hero__word>*{animation:part 1.1s var(--out) .1s both}
+  html:not([data-intro]) .hero__word>*{animation:part 1.1s var(--out) .1s backwards}
   html:not([data-intro]) .hero__person{animation:rise-figure 1.1s var(--out) .05s both}
-  html:not([data-intro]) .hero__in{animation:rise-soft .7s var(--out) var(--at,.6s) both}
-  html:not([data-intro]) .signature{animation:rise-soft .8s var(--out) 1s both}
+  html:not([data-intro]) .hero__in{animation:rise-soft .7s var(--out) var(--at,.6s) backwards}
+  html:not([data-intro]) .signature{animation:rise-soft .8s var(--out) 1s backwards}
 }
 @keyframes drop{0%{opacity:0;translate:0 -18px}}
 @keyframes part{0%{opacity:0;translate:calc(var(--side,1) * -6vw) 0;filter:blur(14px)}to{opacity:1;translate:0 0;filter:none}}
