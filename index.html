@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>عبدالرحمن سرور — قريبًا</title>
-<meta name="description" content="عبدالرحمن سرور — طالب هندسة حاسبات وذكاء اصطناعي بجامعة فاروس بالإسكندرية. الموقع قريبًا. للتواصل: abdosrour171@gmail.com">
+<title>عبدالرحمن منصور — قريبًا</title>
+<meta name="description" content="عبدالرحمن منصور — طالب هندسة حاسبات وذكاء اصطناعي بجامعة فاروس بالإسكندرية. الموقع قريبًا. للتواصل: abdosrour171@gmail.com">
 <meta name="theme-color" content="#f3efe7">
-<meta property="og:title" content="عبدالرحمن سرور — قريبًا">
+<meta property="og:title" content="عبدالرحمن منصور — قريبًا">
 <meta property="og:description" content="الموقع قريبًا. للتواصل: abdosrour171@gmail.com">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2314120f'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' fill='%23f3efe7' text-anchor='middle'%3EAS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f3efe7;
@@ -27,9 +27,10 @@
   --grain-blend:multiply;
   --grain-op:.055;
   --ease:cubic-bezier(.16,1,.3,1);
-  --ar:'Cairo',system-ui,sans-serif;
-  --serif:'Instrument Serif',Georgia,serif;
-  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --ar-body:'IBM Plex Sans Arabic',system-ui,sans-serif;
+  --ar-display:'Amiri',serif;
+  --serif:'Bodoni Moda',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
 }
 @media (prefers-color-scheme:dark){
   :root{
@@ -51,7 +52,7 @@ html{-webkit-text-size-adjust:100%}
 body{
   background:var(--bg);
   color:var(--ink);
-  font-family:var(--ar);
+  font-family:var(--ar-body);
   min-height:100svh;
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
@@ -107,7 +108,7 @@ body.is-loaded .loader{transform:translateY(-101%);opacity:0;pointer-events:none
   box-shadow:0 1px 0 rgba(255,255,255,.35) inset;
 }
 html[dir=ltr] .nav__pill{padding:9px 20px 9px 10px}
-.brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.01em}
+.brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;letter-spacing:.01em}
 .brand__dot{width:7px;height:7px;border-radius:50%;background:var(--accent);position:relative;flex:none}
 .brand__dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--accent);opacity:.5;animation:pulse 2.6s ease-out infinite}
 @keyframes pulse{0%{transform:scale(.6);opacity:.6}70%{transform:scale(1.5);opacity:0}100%{opacity:0}}
@@ -142,27 +143,29 @@ html[dir=ltr] .nav__pill{padding:9px 20px 9px 10px}
 /* name */
 .name{
   margin:0;
-  font-size:clamp(2.4rem,min(11.2vw,15.2svh),10rem);
-  font-weight:800;
-  line-height:.9;
-  letter-spacing:-.01em;
+  font-family:var(--ar-display);
+  font-size:clamp(2.2rem,min(14vw,19svh),10rem);
+  font-weight:700;
+  line-height:1.0;
+  letter-spacing:0;
   display:flex;flex-wrap:wrap;justify-content:center;
-  gap:0 .26em;
+  gap:0 .1em;
   text-align:center;
 }
-.name__mask{display:inline-block;overflow:hidden;padding-block-end:.14em}
+.name__mask{display:inline-block;overflow:hidden;padding-block-end:.3em;margin-block-end:-.12em}
 .name__w{display:inline-block;transform:translateY(118%);will-change:transform;
   animation:rise 1.25s var(--ease) forwards}
 .name__w:nth-child(1){animation-delay:.62s}
 .name__w--accent{animation-delay:.78s}
 @keyframes rise{to{transform:none}}
 .name__w--accent{animation:rise 1.25s var(--ease) .78s forwards}
-html[lang=en] .name{font-family:var(--serif);font-weight:400;letter-spacing:-.005em;font-size:clamp(3rem,min(9vw,14svh),9rem)}
+html[lang=en] .name{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:.95;font-size:clamp(2.9rem,min(8.8vw,13.6svh),8.6rem)}
+html[lang=en] .name__mask{padding-block-end:.16em;margin-block-end:-.06em}
 html[lang=en] .name__w--accent{font-style:italic}
 
 .latin{
-  margin:clamp(6px,1.1svh,14px) 0 0;font-family:var(--serif);font-style:italic;
-  font-size:clamp(14px,1.4vw,21px);
+  margin:clamp(6px,1.1svh,14px) 0 0;font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:clamp(15px,1.55vw,24px);
   color:var(--ink-soft);letter-spacing:.01em;
   opacity:0;animation:fadeUp 1s var(--ease) 1.15s forwards;
 }
@@ -242,7 +245,7 @@ html[lang=en] .name__w--accent{font-style:italic}
   padding-block-start:clamp(8px,1.6svh,20px);
   opacity:0;animation:fadeUp 1s var(--ease) 1.5s forwards;
 }
-.bio{margin:0;max-width:48ch;font-size:clamp(12.5px,1.05vw,15px);line-height:1.75;color:var(--ink-soft);font-weight:400}
+.bio{margin:0;max-width:46ch;font-size:clamp(13px,1.1vw,15.5px);line-height:1.95;color:var(--ink-soft);font-weight:400}
 .bio b{color:var(--ink);font-weight:700}
 .links{display:flex;align-items:center;gap:20px;margin-block-start:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
 .links a{color:var(--ink-soft);position:relative;padding-block-end:2px}
@@ -267,7 +270,7 @@ html[dir=ltr] .cta{padding:9px 24px 9px 9px}
 .cta:hover{color:var(--bg);border-color:var(--ink);transform:translateY(-2px)}
 .cta:hover::before{transform:none}
 .cta__txt{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:start}
-.cta__txt b{font-size:13.5px;font-weight:700;letter-spacing:.01em}
+.cta__txt b{font-size:13.5px;font-weight:600;letter-spacing:.01em}
 .cta__txt small{font-family:var(--mono);font-size:10px;letter-spacing:.06em;opacity:.62;direction:ltr}
 .cta__ico{
   width:34px;height:34px;border-radius:50%;flex:none;
@@ -293,8 +296,9 @@ html[dir=ltr] .cta{padding:9px 24px 9px 9px}
   .hero{padding:88px 20px 20px}
   .nav__meta{display:none}
   .nav__pill{gap:14px;padding:8px 8px 8px 16px}
-  .name{font-size:clamp(2.5rem,14.4vw,4.6rem);flex-direction:column;gap:0;line-height:.94}
-  .name__mask{padding-block-end:.12em}
+  .name{font-size:clamp(2.6rem,15.6vw,4.8rem);flex-direction:column;gap:0;line-height:.84}
+  .name__mask{padding-block-end:.2em;margin-block-end:-.1em}
+  html[lang=en] .name{line-height:.92}
   .latin{font-size:14px;margin-block-start:10px}
   .stage{width:min(34svh,64vw);margin-block:clamp(18px,2.8svh,28px) clamp(20px,3.2svh,32px)}
   .soon{max-width:none}
@@ -304,8 +308,15 @@ html[dir=ltr] .cta{padding:9px 24px 9px 9px}
   .micro{font-size:8.5px}
 }
 @media (max-width:400px){
-  .name{font-size:14vw}
+  .name{font-size:15vw}
   .soon__latin{letter-spacing:.34em}
+}
+@media (min-width:821px) and (max-height:780px){
+  .name{font-size:clamp(2rem,min(11.4vw,15svh),6.4rem)}
+  .stage{width:min(30svh,23vw,300px)}
+  .hero{padding-block-start:clamp(64px,9svh,84px)}
+  .status{margin-block-end:6px}
+  .latin{margin-block-start:4px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}
@@ -319,7 +330,7 @@ html[dir=ltr] .cta{padding:9px 24px 9px 9px}
 
 <div class="loader" id="loader" aria-hidden="true">
   <div class="loader__in">
-    <div class="loader__mark">A · S</div>
+    <div class="loader__mark">A · M</div>
     <div class="loader__bar"><i></i></div>
   </div>
 </div>
@@ -328,7 +339,7 @@ html[dir=ltr] .cta{padding:9px 24px 9px 9px}
   <div class="nav__pill">
     <a class="brand" href="#top">
       <span class="brand__dot" aria-hidden="true"></span>
-      <span data-ar="عبدالرحمن سرور" data-en="Abdelrahman Srour">عبدالرحمن سرور</span>
+      <span data-ar="عبدالرحمن منصور" data-en="Abdelrahman Mansour">عبدالرحمن منصور</span>
     </a>
     <span class="nav__sep" aria-hidden="true"></span>
     <span class="nav__meta" data-ar="بورتفوليو · 2026" data-en="Portfolio · 2026">بورتفوليو · 2026</span>
@@ -349,10 +360,10 @@ html[dir=ltr] .cta{padding:9px 24px 9px 9px}
 
   <h1 class="name">
     <span class="name__mask"><span class="name__w" data-ar="عبدالرحمن" data-en="Abdelrahman">عبدالرحمن</span></span>
-    <span class="name__mask"><span class="name__w name__w--accent" data-ar="سرور" data-en="Srour">سرور</span></span>
+    <span class="name__mask"><span class="name__w name__w--accent" data-ar="منصور" data-en="Mansour">منصور</span></span>
   </h1>
 
-  <p class="latin">Abdelrahman <em>Srour</em></p>
+  <p class="latin">Abdelrahman <em>Mansour</em></p>
 
   <div class="soon">
     <span class="soon__latin" id="soonLatin">COMING SOON</span>
@@ -366,7 +377,7 @@ html[dir=ltr] .cta{padding:9px 24px 9px 9px}
     <span class="ring ring--arc" aria-hidden="true"></span>
     <span class="ring ring--dash" aria-hidden="true"></span>
     <figure class="portrait">
-      <img src="portrait.jpg" alt="عبدالرحمن سرور" width="1000" height="1000">
+      <img src="portrait.jpg" alt="عبدالرحمن منصور" width="1000" height="1000">
     </figure>
   </div>
 
@@ -374,7 +385,6 @@ html[dir=ltr] .cta{padding:9px 24px 9px 9px}
     <div>
       <p class="bio" data-ar="طالب هندسة حاسبات وذكاء اصطناعي في <b>جامعة فاروس</b> بالإسكندرية. أبني مواقع وتطبيقات — والموقع الجديد قريبًا." data-en="Computers &amp; AI student at <b>Pharos University</b>, Alexandria. I build websites and apps — and the new site is on its way.">طالب هندسة حاسبات وذكاء اصطناعي في <b>جامعة فاروس</b> بالإسكندرية. أبني مواقع وتطبيقات — والموقع الجديد قريبًا.</p>
       <div class="links">
-        <a href="https://github.com/202603112-hue" target="_blank" rel="noopener">GitHub</a>
         <a href="mailto:abdosrour171@gmail.com">Email</a>
       </div>
     </div>
