@@ -177,36 +177,24 @@ html[lang=en] .name__w--accent{font-style:italic}
   aspect-ratio:1;
   margin-block:clamp(10px,1.8svh,22px) clamp(8px,1.4svh,14px);
   display:grid;place-items:center;
-  opacity:0;transform:scale(.94);
-  animation:stageIn 1.5s var(--ease) .9s forwards;
+  opacity:0;
+  animation:stageIn 1.2s var(--ease) .9s forwards;
 }
-@keyframes stageIn{to{opacity:1;transform:none}}
+@keyframes stageIn{to{opacity:1}}
 .stage__glow{
   position:absolute;inset:-34%;border-radius:50%;
   background:radial-gradient(circle closest-side at 50% 46%,rgba(230,165,43,.34) 0%,rgba(255,90,26,.14) 40%,rgba(255,90,26,.03) 72%,transparent 94%);
-  animation:breathe 9s ease-in-out infinite alternate;
 }
-@keyframes breathe{from{opacity:.75;transform:scale(.97)}to{opacity:1;transform:scale(1.04)}}
 .ring{position:absolute;border-radius:50%;pointer-events:none}
 .ring--outer{inset:-7.5%;border:1px solid var(--line)}
-.ring--arc{
-  inset:-7.5%;
-  background:conic-gradient(from 0deg,transparent 0 55%,rgba(255,90,26,.85) 76%,rgba(230,165,43,1) 86%,rgba(255,90,26,.35) 92%,transparent 97%);
-  -webkit-mask:radial-gradient(closest-side,transparent 0 calc(100% - 2.5px),#000 calc(100% - 2.5px));
-  mask:radial-gradient(closest-side,transparent 0 calc(100% - 2.5px),#000 calc(100% - 2.5px));
-  animation:spin 18s linear infinite;
-}
 .ring--dash{
   inset:-15%;border:1px dashed var(--line);opacity:.6;
-  animation:spin 100s linear infinite reverse;
 }
-@keyframes spin{to{transform:rotate(360deg)}}
 .portrait{
   position:relative;margin:0;width:100%;height:100%;border-radius:50%;
   overflow:hidden;isolation:isolate;
   background:var(--bg-2);
   box-shadow:0 40px 90px -40px rgba(0,0,0,.5),0 0 0 1px rgba(20,18,15,.1);
-  animation:floaty 10s ease-in-out infinite alternate;
 }
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;
   filter:contrast(1.04) saturate(.96);border-radius:50%}
@@ -215,7 +203,6 @@ html[lang=en] .name__w--accent{font-style:italic}
   box-shadow:inset 0 0 60px rgba(20,18,15,.22),inset 0 0 0 1px rgba(255,255,255,.18);
   pointer-events:none;
 }
-@keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-9px)}}
 
 /* coming soon band */
 .soon{
@@ -374,7 +361,6 @@ html[dir=ltr] .cta{padding:9px 24px 9px 9px}
   <div class="stage" id="stage">
     <span class="stage__glow" aria-hidden="true"></span>
     <span class="ring ring--outer" aria-hidden="true"></span>
-    <span class="ring ring--arc" aria-hidden="true"></span>
     <span class="ring ring--dash" aria-hidden="true"></span>
     <figure class="portrait">
       <img src="portrait.jpg" alt="عبدالرحمن منصور" width="1000" height="1000">
@@ -460,22 +446,6 @@ html[dir=ltr] .cta{padding:9px 24px 9px 9px}
     applyLang(doc.lang === 'ar' ? 'en' : 'ar');
   });
 
-  // subtle pointer parallax on the portrait stage
-  var stage = document.getElementById('stage');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (stage && !reduce && window.matchMedia('(pointer:fine)').matches) {
-    var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
-    window.addEventListener('mousemove', function(e){
-      tx = (e.clientX / window.innerWidth - .5) * 18;
-      ty = (e.clientY / window.innerHeight - .5) * 14;
-      if (!raf) raf = requestAnimationFrame(tick);
-    }, {passive:true});
-    function tick(){
-      cx += (tx - cx) * .06; cy += (ty - cy) * .06;
-      stage.style.transform = 'translate3d(' + (-cx).toFixed(2) + 'px,' + (-cy).toFixed(2) + 'px,0)';
-      raf = (Math.abs(tx-cx) > .1 || Math.abs(ty-cy) > .1) ? requestAnimationFrame(tick) : null;
-    }
-  }
 })();
 </script>
 </body>
